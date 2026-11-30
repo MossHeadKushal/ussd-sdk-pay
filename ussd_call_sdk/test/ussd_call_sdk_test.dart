@@ -53,6 +53,7 @@ void main() {
                     context: context,
                     request: validRequest,
                     format: UssdFormat.withSeparator,
+                    dialogStyle: UssdDialogStyle.detailed,
                     dialer: mockDialer,
                     inAppService: iosInAppService,
                   );
@@ -111,6 +112,7 @@ void main() {
                     context: context,
                     request: validRequest,
                     format: UssdFormat.withSeparator,
+                    dialogStyle: UssdDialogStyle.detailed,
                     inAppService: androidInAppService,
                   );
                 },
@@ -179,6 +181,7 @@ void main() {
                   result = await UssdCallSdk.showCallConfirmation(
                     context: context,
                     request: validRequest,
+                    dialogStyle: UssdDialogStyle.detailed,
                     inAppService: androidInAppService,
                   );
                 },
@@ -243,6 +246,7 @@ void main() {
                   result = await UssdCallSdk.showCallConfirmation(
                     context: context,
                     request: validRequest,
+                    dialogStyle: UssdDialogStyle.detailed,
                     inAppService: androidInAppService,
                   );
                 },

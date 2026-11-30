@@ -2,6 +2,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'src/config/ussd_dialog_style.dart';
 import 'src/config/ussd_execution_mode.dart';
 import 'src/config/ussd_format.dart';
 import 'src/exceptions/ussd_sdk_exception.dart';
@@ -13,6 +14,7 @@ import 'src/services/ussd_dialer.dart';
 import 'src/services/ussd_in_app_service.dart';
 import 'src/ui/ussd_confirmation_dialog.dart';
 
+export 'src/config/ussd_dialog_style.dart';
 export 'src/config/ussd_execution_mode.dart';
 export 'src/config/ussd_format.dart';
 export 'src/exceptions/ussd_sdk_exception.dart';
@@ -50,6 +52,7 @@ class UssdCallSdk {
     required UssdPaymentRequest request,
     UssdFormat format = UssdFormat.withSeparator,
     UssdExecutionMode executionMode = UssdExecutionMode.auto,
+    UssdDialogStyle dialogStyle = UssdDialogStyle.actionSheet,
     int? subscriptionId,
     bool fallbackToDialer = true,
     UssdCodeBuilder codeBuilder = _defaultCodeBuilder,
@@ -110,6 +113,8 @@ class UssdCallSdk {
     final confirmed = await UssdConfirmationDialog.show(
       context: context,
       request: request,
+      ussdCode: ussdCode,
+      dialogStyle: dialogStyle,
       title: dialogTitle,
       availableSims: availableSims,
       initialSelectedSim: availableSims.isNotEmpty ? availableSims.first : null,
