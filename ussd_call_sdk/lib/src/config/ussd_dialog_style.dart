@@ -3,7 +3,7 @@ enum UssdDialogStyle {
   /// iOS action-sheet style matching the Apple native dialer sheet.
   ///
   /// Displays:
-  /// - "Call <ussdCode> from"
+  /// - `Call <ussdCode> from`
   /// - Direct action pill buttons for each active SIM (e.g. NTC Personal, Ncell Personal)
   /// - Neutral Cancel pill button
   ///

@@ -11,7 +11,7 @@ import '../services/ussd_code_builder.dart';
 ///
 /// Supports two distinct visual layouts via [dialogStyle]:
 /// - [UssdDialogStyle.actionSheet]: Modern iOS-style action sheet / alert popup matching
-///   native Apple dialer sheets. Displays "Call <code...> from", direct SIM action buttons,
+///   native Apple dialer sheets. Displays `Call <code...> from`, direct SIM action buttons,
 ///   and a Cancel button.
 /// - [UssdDialogStyle.detailed]: Traditional Material 3 dialog with explicit metadata table
 ///   (Vendor, Masked PAN, Paisa), radio SIM selector, and Cancel/Call buttons.
