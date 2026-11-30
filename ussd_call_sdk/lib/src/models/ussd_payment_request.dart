@@ -21,9 +21,22 @@ class UssdPaymentRequest {
   /// Must be an integer strictly greater than zero.
   final int amountPaisa;
 
+  /// When true, formats the amount in the USSD string as Rupees (e.g., 50 NPR)
+  /// instead of Paisa (e.g., 5000 paisa).
+  /// Defaults to false for backward compatibility.
+  final bool sendAmountInRupees;
+
   /// When true, allows PAN / merchant identifier lengths between 6 and 19 digits.
   /// When false (default), strictly enforces exactly 16 numeric digits.
   final bool allowFlexiblePanLength;
+
+  /// Amount to be placed into the USSD call string.
+  /// If [sendAmountInRupees] is true, returns amount in Rs (`amountPaisa ~/ 100`).
+  /// Otherwise, returns [amountPaisa].
+  int get dialAmount => sendAmountInRupees ? (amountPaisa ~/ 100) : amountPaisa;
+
+  /// Amount expressed in Rupees as a double.
+  double get amountRupees => amountPaisa / 100.0;
 
   /// Creates a [UssdPaymentRequest].
   ///
@@ -33,12 +46,39 @@ class UssdPaymentRequest {
     required this.vendorId,
     required this.pan,
     required this.amountPaisa,
+    this.sendAmountInRupees = false,
     this.allowFlexiblePanLength = false,
     bool validateOnCreation = false,
   }) {
     if (validateOnCreation) {
       validate();
     }
+  }
+
+  /// Creates a [UssdPaymentRequest] by specifying the amount directly in Rupees (Rs).
+  ///
+  /// The SDK automatically maintains [amountPaisa] in the background (Rs * 100).
+  /// When [sendAmountInRupees] is true (default), the dialed USSD string will contain
+  /// the Rupee amount (e.g. 50 instead of 5000).
+  factory UssdPaymentRequest.fromRupees({
+    required String serviceCode,
+    required String vendorId,
+    required String pan,
+    required num amountRupees,
+    bool sendAmountInRupees = true,
+    bool allowFlexiblePanLength = false,
+    bool validateOnCreation = false,
+  }) {
+    final paisa = (amountRupees * 100).round();
+    return UssdPaymentRequest(
+      serviceCode: serviceCode,
+      vendorId: vendorId,
+      pan: pan,
+      amountPaisa: paisa,
+      sendAmountInRupees: sendAmountInRupees,
+      allowFlexiblePanLength: allowFlexiblePanLength,
+      validateOnCreation: validateOnCreation,
+    );
   }
 
   static final RegExp _numericOnlyRegex = RegExp(r'^[0-9]+$');

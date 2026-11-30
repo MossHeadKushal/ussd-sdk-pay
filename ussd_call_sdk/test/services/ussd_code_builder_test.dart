@@ -58,6 +58,26 @@ void main() {
       expect(codeB, equals('*9988*89*987654321098765425000#'));
     });
 
+    test('sendAmountInRupees formats amount in Rupees in USSD string while keeping paisa', () {
+      final request = UssdPaymentRequest.fromRupees(
+        serviceCode: '31124',
+        vendorId: '1',
+        pan: '1491631061111198',
+        amountRupees: 50,
+      );
+
+      // Verify internal paisa state
+      expect(request.amountPaisa, equals(5000));
+      expect(request.dialAmount, equals(50));
+      expect(request.amountRupees, equals(50.0));
+
+      final code = builder.build(
+        request: request,
+        format: UssdFormat.withSeparator,
+      );
+      expect(code, equals('*31124*1*1491631061111198*50#'));
+    });
+
     test('9. Invalid input handling - throws validation exception before building code', () {
       final invalidRequest = UssdPaymentRequest(
         serviceCode: '3114',

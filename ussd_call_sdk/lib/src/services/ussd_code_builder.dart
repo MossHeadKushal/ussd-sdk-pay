@@ -25,9 +25,9 @@ class UssdCodeBuilder {
 
     switch (format) {
       case UssdFormat.withSeparator:
-        return '*${request.serviceCode}*${request.vendorId}*${request.pan}*${request.amountPaisa}#';
+        return '*${request.serviceCode}*${request.vendorId}*${request.pan}*${request.dialAmount}#';
       case UssdFormat.withoutSeparator:
-        return '*${request.serviceCode}*${request.vendorId}*${request.pan}${request.amountPaisa}#';
+        return '*${request.serviceCode}*${request.vendorId}*${request.pan}${request.dialAmount}#';
     }
   }
 
@@ -41,9 +41,9 @@ class UssdCodeBuilder {
   }) {
     switch (format) {
       case UssdFormat.withSeparator:
-        return '*${request.serviceCode}*${request.vendorId}*${request.maskedPan}*${request.amountPaisa}#';
+        return '*${request.serviceCode}*${request.vendorId}*${request.maskedPan}*${request.dialAmount}#';
       case UssdFormat.withoutSeparator:
-        return '*${request.serviceCode}*${request.vendorId}*${request.maskedPan}${request.amountPaisa}#';
+        return '*${request.serviceCode}*${request.vendorId}*${request.maskedPan}${request.dialAmount}#';
     }
   }
 }
